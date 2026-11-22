@@ -1,17 +1,17 @@
 import { Routes } from '@angular/router';
-import { Home } from '../pages/home/home';
-import { Friends } from '../pages/friends/friends';
-import { Video } from '../pages/video/video';
-import { Game } from '../pages/game/game';
-import { Profile } from '../pages/profile/profile';
-import { Login } from '../pages/login/login';
-import { Register } from '../pages/register/register';
-import { MainLayout } from '../composants/main-layout/main-layout';
-import { authGuard, guestGuard } from '../guards/auth-guard';
-import { NotFound } from '../pages/not-found/not-found';
-import { VerifyAccount } from '../pages/verify-account/verify-account';
-import { ForgotPassword } from '../pages/forgot-password/forgot-password';
-import { ResetPassword } from '../pages/reset-password/reset-password';
+import { Home } from './pages/home/home';
+import { Friends } from './pages/friends/friends';
+import { Video } from './pages/video/video';
+import { Game } from './pages/game/game';
+import { Profile } from './pages/profile/profile';
+import { Login } from './pages/login/login';
+import { Register } from './pages/register/register';
+import { MainLayout } from './components/main-layout/main-layout';
+import { authGuard, guestGuard } from './guards/auth-guard';
+import { NotFound } from './pages/not-found/not-found';
+import { VerifyAccount } from './pages/verify-account/verify-account';
+import { ForgotPassword } from './pages/forgot-password/forgot-password';
+import { ResetPassword } from './pages/reset-password/reset-password';
 
 export const routes: Routes = [
   {

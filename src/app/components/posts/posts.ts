@@ -15,7 +15,7 @@ import { RouterLink } from '@angular/router';
 import { PostService } from '../../services/posts-service/post-service';
 import { formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import { Post } from '../../modeles/postModele';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [
@@ -35,30 +35,15 @@ import { Post } from '../../modeles/postModele';
   styleUrl: './posts.css',
   templateUrl: './posts.html',
 })
-export class Posts implements OnInit {
+export class Posts {
   private postService = inject(PostService);
-  posts = signal<Post[]>([]);
 
-  ngOnInit(): void {
-    this.chargerPublications();
-  }
-
-  chargerPublications(): void {
-    this.postService.getAllPublications().subscribe({
-      next: (res) => {
-        this.posts.set(res);
-      },
-      error: (erreur) => {
-        console.error('Erreur lors du chargement des publications', erreur);
-      },
-    });
-  }
+  posts =toSignal(this.postService.getAllPublications(), {initialValue: []}) ;
 
   formatDate(date: string): string {
     return formatDistanceToNow(new Date(date), {
       addSuffix: true,
-      locale: fr
+      locale: fr,
     });
   }
-
 }

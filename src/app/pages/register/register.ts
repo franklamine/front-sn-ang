@@ -8,9 +8,9 @@ import {
 } from '@lucide/angular';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
-import { AuthPresentation } from '../../composants/auth-presentation/auth-presentation';
 import { UserRegister } from '../../modeles/userModele';
 import { AuthService } from '../../services/auth-service/auth-service';
+import { AuthPresentation } from '../../components/auth-presentation/auth-presentation';
 
 @Component({
   imports: [
@@ -41,11 +41,11 @@ export class Register {
 
   inscriptionEnCours = false;
 
-  onSubmit(registerForm: NgForm):void {
+  onSubmit(registerForm: NgForm): void {
     this.authService.singnUp(registerForm.value).subscribe({
       next: (data) => {
         console.log(data);
-        this.router.navigate(['/login']);
+        void this.router.navigate(['/login']);
       },
       error: (err) => {
         console.log(err);

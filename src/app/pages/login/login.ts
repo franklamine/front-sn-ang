@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { LucideLock, LucideLogIn, LucideMail } from '@lucide/angular';
-import { AuthPresentation } from '../../composants/auth-presentation/auth-presentation';
+import { AuthPresentation } from '../../components/auth-presentation/auth-presentation';
 import { UserLogin } from '../../modeles/userModele';
 import { AuthService } from '../../services/auth-service/auth-service';
 
@@ -14,7 +14,7 @@ import { AuthService } from '../../services/auth-service/auth-service';
 })
 export class Login {
   authservice = inject(AuthService);
-  router  = inject(Router);
+  router = inject(Router);
 
   utilisateur: UserLogin = {
     email: '',
@@ -24,10 +24,7 @@ export class Login {
   onSubmit(loginForm: NgForm): void {
     this.authservice.singnIn(loginForm.value).subscribe({
       next: (data) => {
-        this.authservice.accessToken.set(data.accessToken);
-        localStorage.setItem('accessToken', data.accessToken);
-        localStorage.setItem('refreshToken', data.refreshToken);
-        this.router.navigate(['/']);
+        void this.router.navigate(['/']);
       },
       error: (err) => {
         console.log(err);
