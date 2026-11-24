@@ -1,7 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
-import { UserLogin, UserRegister } from '../../modeles/userModele';
+import { Observable, tap, throwError } from 'rxjs';
+import { UserLogin, UserPasswordReset, UserRegister, UserSummary } from '../../modeles/userModele';
 import { environment } from '../../../environments/environment';
 import { AuthResponse } from '../../modeles/authModele';
 
@@ -12,15 +12,56 @@ export class AuthService {
   http = inject(HttpClient);
 
   accessToken = signal<string | null>(localStorage.getItem('accessToken'));
+  currentUser = signal<UserSummary | null>(
+    JSON.parse(localStorage.getItem('currentUser') || 'null'),
+  );
 
   singnUp(newUser: UserRegister): Observable<string> {
-    return this.http.post<string>(this.baseUrl + '/inscription', newUser, { responseType: 'text' });
+    return this.http
+      .post<string>(this.baseUrl + '/inscription', newUser, { responseType: 'text' })
+      .pipe(
+        tap((res) => {
+          localStorage.setItem('pendingActivationEmail', res);
+        }),
+      );
   }
 
-  singnIn(userLogin: UserLogin): Observable<any> {
-    return this.http.post<any>(this.baseUrl + '/connexion', userLogin).pipe(
+  activateAccount(code: String): Observable<String> {
+    return this.http.post<String>(`${this.baseUrl}/activation`, { code }, { responseType: 'text' });
+  }
+
+  resendActivationCode(): Observable<String> {
+    const email = localStorage.getItem('pendingActivationEmail');
+    if (!email) {
+      return throwError(() => new Error('Email introuvable'));
+    }
+    return this.http.post<String>(
+      `${this.baseUrl}/nouveau-code`,
+      { email },
+      { responseType: 'text' },
+    );
+  }
+
+  verifyEmailAndSendCode(email: string): Observable<String> {
+    return this.http.post<String>(
+      `${this.baseUrl}/mot-de-passe-oublier`,
+      { email },
+      { responseType: 'text' },
+    );
+  }
+
+  resetPassword(userPasswordReset: UserPasswordReset): Observable<String> {
+    return this.http.post<String>(`${this.baseUrl}/nouveau-mot-de-passe`, userPasswordReset, {
+      responseType: 'text',
+    });
+  }
+
+  singnIn(userLogin: UserLogin): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(this.baseUrl + '/connexion', userLogin,  { withCredentials: true }).pipe(
       tap((res) => {
         this.accessToken.set(res.accessToken);
+        this.currentUser.set(res.currentUser);
+        localStorage.setItem('currentUser', JSON.stringify(res.currentUser));
         localStorage.setItem('accessToken', res.accessToken);
       }),
     );
@@ -41,6 +82,20 @@ export class AuthService {
 
   logout(): void {
     this.accessToken.set(null);
+    this.currentUser.set(null);
     localStorage.removeItem('accessToken');
+    localStorage.removeItem('currentUser');
+
+    this.http
+      .post(this.baseUrl + '/deconnexion', {}, { withCredentials: true, responseType: 'text' })
+      .subscribe({
+        next: () => {
+          this.accessToken.set(null);
+          this.currentUser.set(null);
+
+          localStorage.removeItem('accessToken');
+          localStorage.removeItem('currentUser');
+        },
+      });
   }
 }

@@ -7,7 +7,7 @@ import { Profile } from './pages/profile/profile';
 import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
 import { MainLayout } from './components/main-layout/main-layout';
-import { authGuard, guestGuard } from './guards/auth-guard';
+import { authGuard, guestGuard, pendingActivationGuard } from './guards/auth-guard';
 import { NotFound } from './pages/not-found/not-found';
 import { VerifyAccount } from './pages/verify-account/verify-account';
 import { ForgotPassword } from './pages/forgot-password/forgot-password';
@@ -29,7 +29,7 @@ export const routes: Routes = [
   },
 
   { path: 'login', component: Login, canActivate: [guestGuard] },
-  { path: 'verify-account', component: VerifyAccount },
+  { path: 'verify-account', component: VerifyAccount, canActivate: [pendingActivationGuard] },
   { path: 'forgot-password', component: ForgotPassword },
   { path: 'reset-password', component: ResetPassword },
 

@@ -57,10 +57,10 @@
         <div class="flex items-center gap-3 px-4 py-3">
 
           <!-- PHOTO DE PROFIL -->
-          @if (post.author.userProfile) {
+          @if (post.author.photoProfil) {
             <img
               [routerLink]="['/profile', post.author.id]"
-              [src]="post.author.userProfile"
+              [src]="post.author.photoProfil"
               [alt]="post.author.prenom"
               class="w-10 h-10 rounded-full object-cover cursor-pointer"
             />

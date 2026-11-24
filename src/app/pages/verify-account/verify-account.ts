@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { LucideShieldCheck } from '@lucide/angular';
+import { AuthService } from '../../services/auth-service/auth-service';
 
 @Component({
   imports: [LucideShieldCheck, FormsModule, RouterLink],
@@ -11,71 +12,45 @@ import { LucideShieldCheck } from '@lucide/angular';
   templateUrl: './verify-account.html',
 })
 export class VerifyAccount {
-  activation = {
-    code: '',
-  };
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
-  afficherLienRenvoyer = false;
+  codeActivation: string = '';
 
-  emailActivationUtilisateur: string | null = localStorage.getItem('emailActivationUtilisateur');
-
-  constructor(
-    private http: HttpClient,
-    private router: Router,
-  ) {}
-
-  // ACTIVATION DU COMPTE
+  //activer le compte
   onSubmit(form: NgForm): void {
     if (form.invalid) {
       form.control.markAllAsTouched();
       return;
     }
 
-    this.http
-      .post('/frank-api/utilisateurs/activation', this.activation, { responseType: 'text' })
-      .subscribe({
-        next: (response) => {
-          // this.toastr.success(response, 'Succès', { positionClass: 'toast-top-center' });
-          this.router.navigate(['/connexion']);
-        },
+    this.authService.activateAccount(this.codeActivation).subscribe({
+      next: (response) => {
+        // this.toastr.success(response, 'Succès', { positionClass: 'toast-top-center' });
+        localStorage.removeItem('pendingActivationEmail');
+        void this.router.navigate(['/login']);
+      },
 
-        error: (error) => {
-          const message = error.error?.message || error.error || 'Code invalide ou expiré.';
-          // this.toastr.error(message, 'Erreur', { positionClass: 'toast-top-center' });
-          this.afficherLienRenvoyer = true;
-          this.activation.code = '';
-          form.resetForm();
-        },
-      });
+      error: (error) => {
+        const message = error.error?.message || error.error || 'Code invalide ou expiré.';
+        // this.toastr.error(message, 'Erreur', { positionClass: 'toast-top-center' });
+        form.resetForm();
+      },
+    });
   }
 
-  // DEMANDER UN NOUVEAU CODE
+  // demander un nouveau code
   demanderNouveauCode(): void {
-    if (!this.emailActivationUtilisateur) {
-      // this.toastr.error('Adresse email introuvable.', 'Erreur', { positionClass: 'toast-top-center', });
-      return;
-    }
-
-    this.http
-      .post(
-        '/frank-api/utilisateurs/nouveau-code',
-        {
-          email: this.emailActivationUtilisateur,
-        },
-        { responseType: 'text' },
-      )
-      .subscribe({
-        next: () => {
-          // this.toastr.success('Un nouveau code a été envoyé à votre email.', 'Succès', { positionClass: 'toast-top-center', });
-          this.afficherLienRenvoyer = false;
-        },
-
-        error: (error) => {
-          const message = error.error?.message || error.error || 'Erreur lors de l’envoi du code.';
-
-          // this.toastr.error(message, 'Erreur', { positionClass: 'toast-top-center' });
-          console.log(message, 'Erreur', { positionClass: 'toast-top-center' });
-        },
-      });
+    this.authService.resendActivationCode().subscribe({
+      next: () => {
+        // this.toastr.success('Un nouveau code a été envoyé à votre email.', 'Succès', { positionClass: 'toast-top-center', });
+        console.log('New activation code success send');
+      },
+      error: (error) => {
+        const message = error.error?.message || error.error || 'Erreur lors de l’envoi du code.';
+        // this.toastr.error(message, 'Erreur', { positionClass: 'toast-top-center' });
+        console.log(message, 'Erreur', { positionClass: 'toast-top-center' });
+      },
+    });
   }
 }

@@ -1,4 +1,7 @@
+import { UserSummary } from './userModele';
+
+
 export interface AuthResponse {
   accessToken: string;
-  refreshToken: string;
+  currentUser: UserSummary;
 }

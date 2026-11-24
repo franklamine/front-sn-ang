@@ -44,8 +44,7 @@ export class Register {
   onSubmit(registerForm: NgForm): void {
     this.authService.singnUp(registerForm.value).subscribe({
       next: (data) => {
-        console.log(data);
-        void this.router.navigate(['/login']);
+        void this.router.navigate(['/verify-account']);
       },
       error: (err) => {
         console.log(err);

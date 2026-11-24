@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LucideLock, LucideLockKeyhole, LucideShieldCheck } from '@lucide/angular';
 import { FormsModule, NgForm } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { UserPasswordReset } from '../../modeles/userModele';
+import { AuthService } from '../../services/auth-service/auth-service';
 
 @Component({
   imports: [RouterLink, LucideLockKeyhole, FormsModule, LucideShieldCheck, LucideLock],
@@ -11,17 +12,14 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './reset-password.html',
 })
 export class ResetPassword {
-  utilisateur = {
+  authService = inject(AuthService);
+  router = inject(Router);
+
+  utilisateur: UserPasswordReset = {
     nouveauMotDePasse: '',
     confirmationMotDePasse: '',
     code: '',
   };
-
-  constructor(
-    private http: HttpClient,
-    private router: Router,
-    // private toastr: ToastrService,
-  ) {}
 
   // RÉINITIALISATION DU MOT DE PASSE
   onSubmit(form: NgForm): void {
@@ -36,32 +34,17 @@ export class ResetPassword {
       return;
     }
 
-    this.http
-      .post('/frank-api/utilisateurs/nouveau-mot-de-passe', this.utilisateur, {
-        responseType: 'text',
-      })
-      .subscribe({
-        next: (response) => {
-          // this.toastr.success(response, 'Succès', { positionClass: 'toast-top-center' });
+    this.authService.resetPassword(this.utilisateur).subscribe({
+      next: (response) => {
+        // this.toastr.success(response, 'Succès', { positionClass: 'toast-top-center' });
+        this.router.navigate(['/login']);
+      },
 
-          // Redirection vers la connexion
-          this.router.navigate(['/connexion']);
-        },
-
-        error: (error) => {
-          const message = error.error?.message || error.error || 'Échec de la réinitialisation.';
-
-          // this.toastr.error(message, 'Erreur', { positionClass: 'toast-top-center' });
-
-          // Réinitialisation des champs
-          this.utilisateur = {
-            code: '',
-            nouveauMotDePasse: '',
-            confirmationMotDePasse: '',
-          };
-
-          form.resetForm(this.utilisateur);
-        },
-      });
+      error: (error) => {
+        const message = error.error?.message || error.error || 'Échec de la réinitialisation.';
+        // this.toastr.error(message, 'Erreur', { positionClass: 'toast-top-center' });
+        form.resetForm(this.utilisateur);
+      },
+    });
   }
 }

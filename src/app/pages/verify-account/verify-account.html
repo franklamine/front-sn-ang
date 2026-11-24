@@ -40,7 +40,7 @@
               type="text"
               id="code"
               name="code"
-              [(ngModel)]="activation.code"
+              [(ngModel)]="codeActivation"
               required
               minlength="6"
               maxlength="6"
@@ -76,21 +76,20 @@
       </form>
 
       <!-- RENVOYER UN NOUVEAU CODE -->
-      @if (afficherLienRenvoyer) {
-        <div class="mt-6 pt-5 border-t border-gray-200 text-center">
-          <p class="text-sm text-gray-600 mb-3">
-            Votre code est invalide ou expiré ?
-          </p>
+      <div class="mt-6 pt-5 border-t border-gray-200 text-center">
+        <p class="text-sm text-gray-600 mb-3">
+          Vous n'avez pas reçu le code, vous l'avez perdu ou il a expiré ?
+        </p>
 
-          <button
-            type="button"
-            (click)="demanderNouveauCode()"
-            class="text-blue-600 hover:text-blue-800 hover:underline font-semibold transition"
-          >
-            Renvoyer un nouveau code
-          </button>
-        </div>
-      }
+        <button
+          type="button"
+          (click)="demanderNouveauCode()"
+          class="text-blue-600 hover:text-blue-800 hover:underline font-semibold transition"
+        >
+          Recevoir un nouveau code
+        </button>
+      </div>
+
 
       <!-- RETOUR CONNEXION -->
       <div class="mt-7 pt-6 border-t border-gray-200 text-center">
