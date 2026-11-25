@@ -9,6 +9,7 @@ import {
   LucideSun,
   LucideUser,
 } from '@lucide/angular';
+import { UserSummary } from '../../modeles/userModele';
 
 @Component({
   imports: [
@@ -28,11 +29,12 @@ export class Account {
   // @Input() userConnected = null;
   // @Output() close = new EventEmitter<void>();
 
-  userConnected = input(null);
+  private router = inject(Router);
+  private authService = inject(AuthService);
+
+  currentUser = input.required<UserSummary | null>();
   close = output<void>();
 
-  private authService = inject(AuthService);
-  private router = inject(Router);
 
   deconnexion(): void {
     this.authService.logout();

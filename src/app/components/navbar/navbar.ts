@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   LucideBell,
@@ -6,11 +6,12 @@ import {
   LucideHouse,
   LucideMenu,
   LucideMessageCircle,
-  LucideSearch,
+  LucideSearch, LucideUser,
   LucideUsers,
-  LucideVideo,
+  LucideVideo
 } from '@lucide/angular';
 import { Account } from '../account/account';
+import { AuthService } from '../../services/auth-service/auth-service';
 
 @Component({
   imports: [
@@ -25,6 +26,7 @@ import { Account } from '../account/account';
     LucideSearch,
     RouterLinkActive,
     Account,
+    LucideUser,
   ],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
@@ -32,6 +34,8 @@ import { Account } from '../account/account';
 })
 export class Navbar {
   showAccount = signal(false);
+  private authService = inject(AuthService);
+  currentUser = computed(() => this.authService.currentUser());
 
   toggleAccount(): void {
     this.showAccount.update((value) => !value);

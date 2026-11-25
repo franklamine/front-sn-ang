@@ -1,7 +1,13 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap, throwError } from 'rxjs';
-import { UserLogin, UserPasswordReset, UserRegister, UserSummary } from '../../modeles/userModele';
+import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import {
+  UserLogin,
+  UserPasswordReset,
+  UserProfile,
+  UserRegister,
+  UserSummary,
+} from '../../modeles/userModele';
 import { environment } from '../../../environments/environment';
 import { AuthResponse } from '../../modeles/authModele';
 
@@ -57,14 +63,16 @@ export class AuthService {
   }
 
   singnIn(userLogin: UserLogin): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(this.baseUrl + '/connexion', userLogin,  { withCredentials: true }).pipe(
-      tap((res) => {
-        this.accessToken.set(res.accessToken);
-        this.currentUser.set(res.currentUser);
-        localStorage.setItem('currentUser', JSON.stringify(res.currentUser));
-        localStorage.setItem('accessToken', res.accessToken);
-      }),
-    );
+    return this.http
+      .post<AuthResponse>(this.baseUrl + '/connexion', userLogin, { withCredentials: true })
+      .pipe(
+        tap((res) => {
+          this.accessToken.set(res.accessToken);
+          this.currentUser.set(res.currentUser);
+          localStorage.setItem('currentUser', JSON.stringify(res.currentUser));
+          localStorage.setItem('accessToken', res.accessToken);
+        }),
+      );
   }
 
   isAuthenticated = computed(() => !!this.accessToken());
@@ -97,5 +105,36 @@ export class AuthService {
           localStorage.removeItem('currentUser');
         },
       });
+  }
+
+  getUserProfileById(userId: number): Observable<UserProfile> {
+    return this.http.get<UserProfile>(`${this.baseUrl}/${userId}`);
+  }
+
+  getCurrentUser(): Observable<UserSummary> {
+    return this.http.get<UserSummary>(`${this.baseUrl}/me`);
+  }
+
+  initializeCurrentUser(): Observable<void> {
+    if (!this.accessToken()) {
+      return of(void 0);
+    }
+
+    return this.getCurrentUser().pipe(
+      tap((user) => {
+        this.currentUser.set(user);
+        localStorage.setItem('currentUser', JSON.stringify(user));
+      }),
+      map(() => void 0),
+      catchError(() => {
+        this.currentUser.set(null);
+        this.accessToken.set(null);
+
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('accessToken');
+
+        return of(void 0);
+      }),
+    );
   }
 }

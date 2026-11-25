@@ -8,10 +8,10 @@
         routerLink="['/profile', userConnected?.id]"
         (click)="close.emit()">
 
-        @if (true) {
+        @if (currentUser()?.photoProfil) {
           <img
-            src="userConnected.userProfile"
-            alt="Profile"
+            [src]="currentUser()?.photoProfil"
+            alt="profile"
             class="w-10 h-10 rounded-full object-cover" />
         } @else {
           <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">
@@ -20,13 +20,14 @@
         }
 
       </a>
-      <p class="font-medium">userConnected?.prenom</p>
+      <p class="font-medium">{{ currentUser()?.prenom }}  {{ currentUser()?.nom }}</p>
     </div>
 
-    <hr class="bg-gray-200 h-[2px]" />
+    <p class="bg-gray-200 h-0.5"></p>
+
 
     <p class="rounded-lg px-2 py-1 bg-gray-200 text-center mt-3 cursor-pointer">
-      Voir tous le profil
+      Voir tout le profil
     </p>
 
   </div>

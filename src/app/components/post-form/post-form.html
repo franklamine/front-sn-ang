@@ -1,0 +1,107 @@
+<form
+  [formGroup]="postForm"
+  (ngSubmit)="creerPublication()"
+  class="flex flex-col gap-3 text-sm bg-white py-2 px-4">
+
+  <div class="flex items-center gap-4">
+
+    <!-- PHOTO DE PROFIL -->
+    @if (currentUser()?.photoProfil) {
+
+      <img
+        [src]="currentUser()?.photoProfil"
+        alt="profile"
+        class="w-10 h-10 rounded-full object-cover" />
+
+    } @else {
+
+      <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">
+        <svg lucideUser class="w-6 h-6 text-gray-500"></svg>
+      </div>
+
+    }
+
+    <!-- MESSAGE -->
+    <div class="flex-1">
+
+      <textarea
+        formControlName="message"
+        class="rounded-2xl w-full bg-gray-200 p-2 text-gray-700 resize-none focus:outline-none"
+        placeholder="What's on your mind?"
+        rows="1">
+      </textarea>
+
+      @if (postForm.controls.message.touched && postForm.controls.message.invalid) {
+        <p class="text-red-500 text-xs mt-1">
+          @if (postForm.controls.message.hasError('required')) {
+            Le message est obligatoire.
+          } @else if (postForm.controls.message.hasError('pattern')) {
+            Le message ne peut pas contenir uniquement des espaces.
+          }
+        </p>
+
+      }
+
+    </div>
+
+    <!-- ENVOYER -->
+    <button
+      type="submit"
+      [disabled]="isLoading()"
+      class="disabled:opacity-50">
+
+      <svg lucideSend class="w-8 h-8 text-blue-500"></svg>
+
+    </button>
+
+  </div>
+
+  <p class="bg-gray-200 h-0.5"></p>
+
+  <div class="flex items-center justify-around">
+
+    <!-- VIDEO -->
+    <label
+      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-200 transition duration-200 cursor-pointer">
+
+      <svg lucideVideo class="w-5 h-5 text-red-500"></svg>
+
+      <p>Video</p>
+
+      <input
+        type="file"
+        accept="video/*"
+        class="hidden"
+        (change)="onVideoSelected($event)" />
+
+    </label>
+
+    <!-- PHOTO -->
+    <label
+      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-200 transition duration-200 cursor-pointer">
+
+      <svg lucideImage class="w-5 h-5 text-green-600"></svg>
+
+      <p>Photo</p>
+
+      <input
+        type="file"
+        accept="image/*"
+        class="hidden"
+        (change)="onPhotoSelected($event)" />
+
+    </label>
+
+    <!-- FEELING / ACTIVITY -->
+    <div
+      class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-200 transition duration-200 cursor-pointer">
+
+      <svg lucideSmile class="w-5 h-5 text-yellow-500"></svg>
+
+      <p>Feeling/activity</p>
+
+    </div>
+
+  </div>
+
+</form>

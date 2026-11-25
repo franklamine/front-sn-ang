@@ -14,19 +14,17 @@ export class PostService {
   private http = inject(HttpClient);
 
   // Récupérer toutes les publications
-  getAllPublications(): Observable<Post[]> {
+  getAllPosts(): Observable<Post[]> {
     return this.http.get<Post[]>(this.baseUrl);
   }
 
   // Récupérer les publications d'un utilisateur
-  getAllPublicationsByUserId(userId: number): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/utilisateur/${userId}`);
+  getAllPostsByUserId(userId: number): Observable<Post[]> {
+    return this.http.get<Post[]>(`${this.baseUrl}/utilisateur/${userId}`);
   }
 
   // Créer une publication
-  creerPublication(formData: FormData): Observable<string> {
-    return this.http.post(this.baseUrl + '/publier', formData, {
-      responseType: 'text',
-    });
+  createPost(formData: FormData): Observable<Post> {
+    return this.http.post<Post>(this.baseUrl + '/publier', formData);
   }
 }

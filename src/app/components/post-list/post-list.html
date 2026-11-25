@@ -1,0 +1,15 @@
+<div>
+  <div class="mt-20 box-border mb-2 sm:mx-[25%]">
+    <app-post-form (postCreated)="onPostCreated($event)" />
+  </div>
+  <!-- Listes des postes -->
+  <div class="sm:mx-[25%] flex flex-col gap-1">
+    @for (post of posts(); track post.id) {
+      <app-post-card [post]="post" />
+    } @empty {
+      <app-spinner message="Chargement des publications..." />
+    }
+
+  </div>
+
+</div>

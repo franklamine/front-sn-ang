@@ -4,7 +4,21 @@ export interface UserSummary {
   prenom: string;
   email: string;
   photoProfil?: string;
+}
+
+export interface UserProfile {
+  id: number;
+  nom: string;
+  prenom: string;
+  photoProfil?: string;
   photoCouverture?: string;
+  bio?: string;
+  publicationCount: number;
+  followerCount: number;
+  followingCount: number;
+  receivedLikeCount: number;
+  isProfileOwner: boolean;
+  isFollowedByConnectedUser: boolean;
 }
 
 export interface UserRegister {
