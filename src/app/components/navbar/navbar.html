@@ -1,5 +1,5 @@
 <nav
-  class="fixed top-0 w-full h-16 bg-white shadow-sm z-30 flex items-center justify-between px-4">
+  class="fixed top-0 w-full h-16 bg-surface shadow-sm z-30 flex items-center justify-between px-4">
 
   <!-- GAUCHE : LOGO + RECHERCHE -->
   <div class="flex items-center gap-3">
@@ -9,10 +9,10 @@
     </a>
 
     <div
-      class="flex items-center bg-gray-100 hover:bg-gray-200 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-100 rounded-full px-3 py-2 gap-2 text-gray-500 transition">
+      class="flex items-center bg-input hover:bg-hover focus-within:bg-surface focus-within:ring-2 focus-within:ring-primary/20 rounded-full px-3 py-2 gap-2 text-muted transition">
       <svg lucideSearch class="w-4 h-4 shrink-0"></svg>
       <input type="text" placeholder="Search..."
-             class="hidden md:block bg-transparent outline-none border-none w-40 text-sm text-gray-700 placeholder:text-gray-400" />
+             class="hidden md:block bg-transparent outline-none border-none w-40 text-sm text-text placeholder:text-placeholder" />
     </div>
 
   </div>
@@ -20,7 +20,7 @@
 
   <!-- CENTRE : NAVIGATION -->
   <div
-    class="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center text-gray-500">
+    class="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center text-muted">
 
     <!-- HOME -->
     <a
@@ -28,13 +28,13 @@
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
       aria-label="Home"
-      class="relative group cursor-pointer hover:bg-gray-100 py-3 px-6 lg:px-10 rounded-xl transition duration-200">
+      class="relative group cursor-pointer hover:bg-hover py-3 px-6 lg:px-10 rounded-xl transition duration-200">
       <svg lucideHouse class="w-8 h-8"></svg>
       <span
-        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-gray-800 text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 whitespace-nowrap z-50 shadow-lg pointer-events-none">
+        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-tooltip text-background px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 whitespace-nowrap z-50 shadow-lg pointer-events-none">
         Home
       </span>
-      <hr class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 lg:w-24 h-1 bg-blue-500 hidden rounded-full" />
+      <hr class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 lg:w-24 h-1 bg-primary hidden rounded-full" />
     </a>
 
 
@@ -44,13 +44,13 @@
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
       aria-label="Friends"
-      class="relative group cursor-pointer hover:bg-gray-100 py-3 px-6 lg:px-10 rounded-xl  transition duration-200">
+      class="relative group cursor-pointer hover:bg-hover py-3 px-6 lg:px-10 rounded-xl transition duration-200">
       <svg lucideUsers class="w-8 h-8"></svg>
       <span
-        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-gray-800 text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 whitespace-nowrap z-50 shadow-lg pointer-events-none">
+        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-tooltip text-background px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 whitespace-nowrap z-50 shadow-lg pointer-events-none">
         Friends
       </span>
-      <hr class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 lg:w-24 h-1 bg-blue-500 hidden rounded-full" />
+      <hr class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 lg:w-24 h-1 bg-primary hidden rounded-full" />
     </a>
 
 
@@ -60,13 +60,13 @@
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
       aria-label="Video"
-      class="relative group cursor-pointer hover:bg-gray-100 py-3 px-6 lg:px-10 rounded-xl transition duration-200">
+      class="relative group cursor-pointer hover:bg-hover py-3 px-6 lg:px-10 rounded-xl transition duration-200">
       <svg lucideVideo class="w-8 h-8"></svg>
       <span
-        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-gray-800 text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 whitespace-nowrap z-50 shadow-lg pointer-events-none">
+        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-tooltip text-background px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 whitespace-nowrap z-50 shadow-lg pointer-events-none">
         Video
       </span>
-      <hr class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 lg:w-24 h-1 bg-blue-500 hidden rounded-full" />
+      <hr class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 lg:w-24 h-1 bg-primary hidden rounded-full" />
     </a>
 
 
@@ -76,29 +76,29 @@
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
       aria-label="Gaming"
-      class="relative group cursor-pointer hover:bg-gray-100 py-3 px-6 lg:px-10 rounded-xl transition duration-200">
+      class="relative group cursor-pointer hover:bg-hover py-3 px-6 lg:px-10 rounded-xl transition duration-200">
       <svg lucideGamepad2 class="w-8 h-8"></svg>
       <span
-        class="absolute left-1/2 -translate-x-1/2 top-full mt- text-sm bg-gray-800 text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 whitespace-nowrap z-50 shadow-lg pointer-events-none">
+        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-tooltip text-background px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition duration-200 whitespace-nowrap z-50 shadow-lg pointer-events-none">
         Gaming
       </span>
-      <hr class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 lg:w-24 h-1 bg-blue-500 hidden rounded-full" />
+      <hr class="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 lg:w-24 h-1 bg-primary hidden rounded-full" />
     </a>
 
   </div>
 
 
   <!-- DROITE : ACTIONS + PROFIL -->
-  <div class="flex items-center gap-2 md:gap-3 text-gray-600">
+  <div class="flex items-center gap-2 md:gap-3 text-muted">
 
     <!-- MENU -->
     <button
       type="button"
       aria-label="Menu"
-      class="relative group bg-gray-100 hover:bg-gray-200 rounded-full p-3 cursor-pointer transition duration-200">
+      class="relative group bg-input hover:bg-hover rounded-full p-3 cursor-pointer transition duration-200">
       <svg lucideMenu class="w-5 h-5"></svg>
       <span
-        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-gray-800 text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-50 shadow-lg pointer-events-none">
+        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-tooltip text-background px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-50 shadow-lg pointer-events-none">
         Menu
       </span>
     </button>
@@ -106,10 +106,10 @@
 
     <!-- MESSAGES -->
     <button type="button" aria-label="Messages"
-            class="relative group bg-gray-100 hover:bg-gray-200 rounded-full p-3 cursor-pointer transition duration-200">
+            class="relative group bg-input hover:bg-hover rounded-full p-3 cursor-pointer transition duration-200">
       <svg lucideMessageCircle class="w-5 h-5"></svg>
       <span
-        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-gray-800 text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-50 shadow-lg pointer-events-none">
+        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-tooltip text-background px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-50 shadow-lg pointer-events-none">
         Messages
       </span>
     </button>
@@ -119,10 +119,10 @@
     <button
       type="button"
       aria-label="Notifications"
-      class="relative group bg-gray-100 hover:bg-gray-200 rounded-full p-3 cursor-pointer transition duration-200">
+      class="relative group bg-input hover:bg-hover rounded-full p-3 cursor-pointer transition duration-200">
       <svg lucideBell class="w-5 h-5"></svg>
       <span
-        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-gray-800 text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-50 shadow-lg pointer-events-none">
+        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-tooltip text-background px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-50 shadow-lg pointer-events-none">
         Notifications
       </span>
     </button>
@@ -141,15 +141,15 @@
           alt="profile"
           class="w-10 h-10 rounded-full object-cover" />
       } @else {
-        <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">
-          <svg lucideUser class="w-6 h-6 text-gray-500"></svg>
+        <div class="w-10 h-10 rounded-full bg-input flex items-center justify-center">
+          <svg lucideUser class="w-6 h-6 text-muted"></svg>
         </div>
       }
 
       <span
-        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-gray-800 text-white px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-50 shadow-lg pointer-events-none">
-    Account
-  </span>
+        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 text-sm bg-tooltip text-background px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap z-50 shadow-lg pointer-events-none">
+        Account
+      </span>
 
     </button>
   </div>

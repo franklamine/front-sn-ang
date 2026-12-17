@@ -1,18 +1,76 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
 
+/* Activation du dark mode */
+/*@custom-variant dark (&:where(.dark, .dark *));*/
+
+
 @theme {
-  --color-facebookBg: #f0f2f5;
-  --color-facebookText: #050505;
-  --color-facebookSubtext: #65676b;
-  --color-fbPlaceholder: #bcc0c8;
+  /* Arrière-plans */
+  --color-background: #f0f2f5;
+  --color-surface: #ffffff;
+  --color-hover: #f0f2f5;
+  --color-input: #e4e6eb;
+
+  /* Textes */
+  --color-text: #1c1e21;
+  --color-muted: #65676b;
+  --color-placeholder: #767a80;
+
+  /* Bordures */
+  --color-border: #e4e6eb;
+
+  /* Couleur principale */
+  --color-primary: #1877f2;
+  --color-primary-hover: #166fe5;
+
+  /* États */
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-warning: #eab308;
+
+  /* Couleurs fixes */
+  --color-tooltip: #242526;
 }
 
+/* THÈME SOMBRE */
+.dark {
+  color-scheme: dark;
+
+  --color-background: #18191a;
+  --color-surface: #242526;
+  --color-hover: #3a3b3c;
+  --color-input: #3a3b3c;
+
+  --color-text: #e4e6eb;
+  --color-muted: #b0b3b8;
+  --color-placeholder: #9a9da2;
+
+  --color-border: #3e4042;
+
+  --color-primary: #4599ff;
+  --color-primary-hover: #3985e8;
+
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+  --color-warning: #facc15;
+
+  --color-tooltip: #e4e6eb;
+}
+
+/* Fond général de toute l'application */
+body {
+  @apply bg-background text-text;
+  min-height: 100vh;
+}
+
+/*LIENS ACTIFS*/
 a.active {
-  color: dodgerblue;
+  color: var(--color-primary);
 }
 
 a.active hr {
   display: block;
 }
+
+
+

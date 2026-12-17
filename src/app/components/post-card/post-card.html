@@ -1,4 +1,4 @@
-<div class="bg-white shadow rounded-lg w-full overflow-hidden">
+<div class="bg-surface text-text shadow rounded-lg w-full overflow-hidden">
 
   <!-- EN-TÊTE DE LA PUBLICATION -->
   <div class="flex items-center gap-3 px-4 py-3">
@@ -13,8 +13,8 @@
       />
     } @else {
       <div [routerLink]="['/profile', post().author.id]"
-           class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">
-        <svg lucideUser class="w-8 h-8 text-gray-400"></svg>
+           class="w-10 h-10 rounded-full bg-input flex items-center justify-center">
+        <svg lucideUser class="w-8 h-8 text-muted"></svg>
       </div>
 
     }
@@ -22,26 +22,26 @@
     <!-- INFORMATIONS DE L'AUTEUR -->
     <div class="flex-1 min-w-0">
 
-      <h3 class="font-semibold text-sm text-gray-800">
+      <h3 class="font-semibold text-sm text-text">
         {{ post().author.prenom }}
       </h3>
 
-      <p class="text-xs text-gray-500">
+      <p class="text-xs text-muted">
         {{ formatDate(post().createdAt) }}
       </p>
 
     </div>
 
     <!-- MENU DE LA PUBLICATION -->
-    <button type="button" class="p-2 rounded-full hover:bg-gray-100 transition">
-      <svg lucideEllipsis class="w-5 h-5 text-gray-500"></svg>
+    <button type="button" class="p-2 rounded-full hover:bg-hover transition">
+      <svg lucideEllipsis class="w-5 h-5 text-muted"></svg>
     </button>
 
   </div>
 
   <!-- MESSAGE -->
   @if (post().message) {
-    <p class="px-4 pb-3 text-sm text-gray-800 whitespace-pre-wrap">
+    <p class="px-4 pb-3 text-sm text-text whitespace-pre-wrap">
       {{ post().message }}
     </p>
 
@@ -70,11 +70,11 @@
 
 
   <!-- NOMBRE DE LIKES ET COMMENTAIRES -->
-  <div class="flex items-center justify-between px-4 py-3 text-sm text-gray-500">
+  <div class="flex items-center justify-between px-4 py-3 text-sm text-muted">
 
     <div class="flex items-center gap-2">
 
-      <div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center">
+      <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
         <svg lucideThumbsUp class="w-3.5 h-3.5 text-white"></svg>
       </div>
 
@@ -92,24 +92,22 @@
 
   </div>
 
-  <div class="mx-4 border-t border-gray-200"></div>
+  <div class="mx-4 border-t border-border"></div>
 
   <!-- ACTIONS DE LA PUBLICATION -->
-  <div class="flex items-center justify-around px-2 py-1 text-gray-500">
+  <div class="flex items-center justify-around px-2 py-1 text-muted">
 
     <!-- LIKE -->
-    <button
-      type="button"
-      class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition flex-1"
+    <button type="button" (click)="toggleLike()" [class.text-primary]="isLiked()"
+            class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg cursor-pointer hover:bg-hover transition flex-1"
     >
       <svg lucideHeart class="w-5 h-5"></svg>
       <span class="text-sm font-medium">J'aime</span>
     </button>
 
     <!-- COMMENTAIRE -->
-    <button
-      type="button"
-      class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition flex-1"
+    <button type="button" (click)="loadComments()"
+            class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg cursor-pointer hover:bg-hover transition flex-1"
     >
       <svg lucideMessageCircle class="w-5 h-5"></svg>
       <span class="text-sm font-medium">Commenter</span>
@@ -118,7 +116,7 @@
     <!-- PARTAGE -->
     <button
       type="button"
-      class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition flex-1"
+      class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg cursor-pointer hover:bg-hover transition flex-1"
     >
       <svg lucideShare2 class="w-5 h-5"></svg>
       <span class="text-sm font-medium">Partager</span>
@@ -126,5 +124,9 @@
 
   </div>
 
-</div>
+  <!-- COMMENTAIRES -->
+  @if (commentsVisible()) {
+    <app-comment [post]="post()" [comments]="comments()" [isLoading]="isCommentLoading()" (close)="closeComments()" />
+  }
 
+</div>

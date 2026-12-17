@@ -30,4 +30,18 @@ export class PostList {
   }
 
 
+  onUpdatePost(updated: { id: number; likeCount: number; likedByConnectedUser: boolean; }): void {
+    this.posts.update(posts =>
+      posts.map(post =>
+        post.id === updated.id
+          ? {
+            ...post,
+            likeCount: updated.likeCount,
+            likedByConnectedUser: updated.likedByConnectedUser
+          }
+          : post
+      )
+    );
+
+  }
 }

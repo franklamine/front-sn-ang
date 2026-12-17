@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-facebookBg flex items-center justify-center px-5 py-12">
+<div class="min-h-screen bg-background flex items-center justify-center px-5 py-12">
 
   <div class="w-full max-w-6xl mx-auto">
 
@@ -7,21 +7,24 @@
       <!-- GAUCHE : FORMULAIRE DE CONNEXION -->
       <div class="order-1 w-full max-w-md mx-auto md:mx-0 md:ml-auto">
 
-        <div class="bg-white rounded-2xl shadow-xl p-8">
+        <div class="bg-surface rounded-2xl shadow-xl p-8">
 
           <!-- TITRE -->
           <div class="text-center mb-8">
-            <h2 class="text-3xl font-bold text-blue-600 mb-2">Connexion</h2>
-            <p class="text-gray-500">Heureux de vous revoir !</p>
+            <h2 class="text-3xl font-bold text-primary mb-2">Connexion</h2>
+            <p class="text-muted">Heureux de vous revoir !</p>
           </div>
 
-          <form class="space-y-5" (ngSubmit)="onSubmit(loginForm)" #loginForm="ngForm" >
+          <form class="space-y-5" (ngSubmit)="onSubmit(loginForm)" #loginForm="ngForm">
 
             <!-- EMAIL -->
             <div>
-              <label for="email" class="block text-sm font-semibold text-gray-700">Adresse email</label>
+              <label for="email" class="block text-sm font-semibold text-text">
+                Adresse email
+              </label>
+
               <div class="relative mt-2">
-                <svg lucideMail class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></svg>
+                <svg lucideMail class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-placeholder"></svg>
 
                 <input
                   type="email"
@@ -32,12 +35,12 @@
                   email
                   #email="ngModel"
                   placeholder="exemple@email.com"
-                  class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                  class="w-full pl-11 pr-4 py-3 bg-surface text-text placeholder:text-placeholder border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
                 />
               </div>
 
               @if (email.invalid && email.touched) {
-                <span class="text-red-500 text-sm mt-1 block">
+                <span class="text-danger text-sm mt-1 block">
 
                   @if (email.errors?.['required']) {
                     Veuillez saisir votre email
@@ -54,9 +57,12 @@
 
             <!-- MOT DE PASSE -->
             <div>
-              <label for="password" class="block text-sm font-semibold text-gray-700">Mot de passe</label>
+              <label for="password" class="block text-sm font-semibold text-text">
+                Mot de passe
+              </label>
+
               <div class="relative mt-2">
-                <svg lucideLock class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></svg>
+                <svg lucideLock class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-placeholder"></svg>
 
                 <input
                   type="password"
@@ -67,13 +73,13 @@
                   minlength="4"
                   #motDePasse="ngModel"
                   placeholder="Votre mot de passe"
-                  class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                  class="w-full pl-11 pr-4 py-3 bg-surface text-text placeholder:text-placeholder border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
                 />
 
               </div>
 
               @if (motDePasse.invalid && motDePasse.touched) {
-                <span class="text-red-500 text-sm mt-1 block">
+                <span class="text-danger text-sm mt-1 block">
 
                   @if (motDePasse.errors?.['required']) {
                     Veuillez saisir votre mot de passe
@@ -91,25 +97,31 @@
             <!-- MOT DE PASSE OUBLIÉ -->
             <div class="text-right">
               <a routerLink="/forgot-password"
-                 class="text-sm text-blue-500 hover:text-blue-700 hover:underline transition">
+                 class="text-sm text-primary hover:text-primary-hover hover:underline transition">
                 Mot de passe oublié ?
               </a>
             </div>
 
             <!-- BOUTON CONNEXION -->
-            <button type="submit"
-                    class="w-full flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-200 shadow-md">
+            <button
+              type="submit"
+              class="w-full flex items-center justify-center gap-2 bg-primary text-white font-semibold py-3 rounded-lg hover:bg-primary-hover transition duration-200 shadow-md">
+
               <svg lucideLogIn class="w-5 h-5"></svg>
               Se connecter
+
             </button>
 
           </form>
 
           <!-- INSCRIPTION -->
-          <div class="mt-7 pt-6 border-t border-gray-200 text-center">
-            <p class="text-sm text-gray-600">
+          <div class="mt-7 pt-6 border-t border-border text-center">
+            <p class="text-sm text-muted">
               Pas encore de compte ?
-              <a routerLink="/register" class="text-blue-600 hover:text-blue-800 hover:underline font-semibold">S'inscrire</a>
+              <a routerLink="/register"
+                 class="text-primary hover:text-primary-hover hover:underline font-semibold">
+                S'inscrire
+              </a>
             </p>
           </div>
 
@@ -119,13 +131,13 @@
 
       <!-- DROITE : PRÉSENTATION -->
       <div class="order-2">
-        <app-auth-presentation/>
+        <app-auth-presentation></app-auth-presentation>
       </div>
 
     </div>
 
     <!-- FOOTER -->
-    <footer class="text-center text-gray-500 text-sm mt-12">
+    <footer class="text-center text-muted text-sm mt-12">
       © 2025 SocialNetwork. Tous droits réservés.
     </footer>
 

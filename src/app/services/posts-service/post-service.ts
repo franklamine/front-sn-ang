@@ -27,4 +27,12 @@ export class PostService {
   createPost(formData: FormData): Observable<Post> {
     return this.http.post<Post>(this.baseUrl + '/publier', formData);
   }
+
+  // Liker ou unliker une publication
+  likePost(postId: number): Observable<number> {
+    return this.http.post<number>(
+      `${environment.baseUrl}likeposts/post/${postId}`,
+      {}
+    );
+  }
 }

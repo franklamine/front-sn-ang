@@ -2,9 +2,9 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { LucideLock, LucideLogIn, LucideMail } from '@lucide/angular';
-import { AuthPresentation } from '../../components/auth-presentation/auth-presentation';
 import { UserLogin } from '../../modeles/userModele';
 import { AuthService } from '../../services/auth-service/auth-service';
+import { AuthPresentation } from '../../components/auth-presentation/auth-presentation';
 
 @Component({
   imports: [RouterLink, FormsModule, LucideLogIn, LucideLock, LucideMail, AuthPresentation],

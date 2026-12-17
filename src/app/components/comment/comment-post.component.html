@@ -1,0 +1,306 @@
+
+<!-- OVERLAY -->
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center
+         bg-black/50 backdrop-blur-[2px] p-0 sm:p-4"
+  (click)="closeModal()"
+>
+
+  <!-- MODALE -->
+  <div
+    class="relative flex flex-col w-full sm:w-[650px]
+           h-full sm:h-[85vh] bg-surface text-text
+           rounded-none sm:rounded-xl shadow-xl overflow-hidden"
+    (click)="$event.stopPropagation()"
+  >
+
+    <!-- HEADER -->
+    <div
+      class="sticky top-0 z-20 flex items-center justify-between
+             px-4 py-3 bg-surface border-b border-border shadow-sm"
+    >
+
+      <div class="w-10"></div>
+
+      <h2 class="font-semibold text-lg text-text text-center">
+        {{ post().author.prenom }}'s Post
+      </h2>
+
+      <button
+        type="button"
+        (click)="closeModal()"
+        class="w-10 h-10 flex items-center justify-center
+               rounded-full bg-hover hover:bg-border
+               text-muted transition"
+      >
+        <svg lucideX class="w-5 h-5"></svg>
+      </button>
+
+    </div>
+
+
+    <!-- CONTENU AVEC SCROLL -->
+    <div class="flex-1 overflow-y-auto">
+
+      <!-- PUBLICATION -->
+      <div class="bg-surface mb-3">
+
+        <!-- AUTEUR -->
+        <div class="flex items-center gap-3 px-4 pt-3">
+
+          @if (post().author.photoProfil) {
+
+            <img
+              [src]="post().author.photoProfil"
+              [routerLink]="['/profile', post().author.id]"
+              alt=""
+              class="w-10 h-10 rounded-full object-cover cursor-pointer"
+            />
+
+          } @else {
+
+            <div
+              [routerLink]="['/profile', post().author.id]"
+              class="w-10 h-10 rounded-full bg-input
+                     flex items-center justify-center cursor-pointer"
+            >
+              <svg lucideUser class="w-7 h-7 text-muted"></svg>
+            </div>
+
+          }
+
+          <div class="flex-1 min-w-0">
+
+            <h3 class="font-semibold text-sm text-text">
+              {{ post().author.prenom }}
+            </h3>
+
+            <p class="text-xs text-muted">
+              {{ formatDate(post().createdAt) }}
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+        @if (post().message) {
+          <p class="px-4 py-3 text-sm text-text whitespace-pre-wrap">
+            {{ post().message }}
+          </p>
+        }
+
+
+        <!-- PHOTO -->
+        @if (post().urlPhoto) {
+          <img
+            [src]="post().urlPhoto"
+            alt="Photo de la publication"
+            class="w-full max-h-[450px] object-cover"
+          />
+        }
+
+
+        <!-- VIDEO -->
+        @if (post().urlVideo) {
+          <video controls class="w-full max-h-[450px] bg-black">
+            <source [src]="post().urlVideo" />
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        }
+
+
+        <!-- STATISTIQUES -->
+        <div
+          class="flex items-center justify-between
+                 px-4 py-3 text-sm text-muted"
+        >
+
+          <div class="flex items-center gap-2">
+
+            <div
+              class="w-6 h-6 rounded-full bg-primary
+                     flex items-center justify-center"
+            >
+              <svg lucideThumbsUp class="w-3.5 h-3.5 text-white"></svg>
+            </div>
+
+            <span>{{ post().likeCount }}</span>
+
+          </div>
+
+          <div class="flex items-center gap-4">
+
+            <span>{{ comments().length }} commentaires</span>
+
+            <span>0 partage</span>
+
+          </div>
+
+        </div>
+
+
+        <div class="mx-4 border-t border-border"></div>
+
+
+        <!-- ACTIONS -->
+        <div class="flex items-center justify-around px-2 py-1 text-muted">
+
+          <button
+            type="button"
+            class="flex items-center justify-center gap-2
+                   px-3 py-2 rounded-lg hover:bg-hover
+                   transition flex-1"
+          >
+            <svg lucideHeart class="w-5 h-5"></svg>
+            <span class="text-sm font-medium">J'aime</span>
+          </button>
+
+          <button
+            type="button"
+            class="flex items-center justify-center gap-2
+                   px-3 py-2 rounded-lg hover:bg-hover
+                   transition flex-1"
+          >
+            <svg lucideMessageCircle class="w-5 h-5"></svg>
+            <span class="text-sm font-medium">Commenter</span>
+          </button>
+
+          <button
+            type="button"
+            class="flex items-center justify-center gap-2
+                   px-3 py-2 rounded-lg hover:bg-hover
+                   transition flex-1"
+          >
+            <svg lucideShare2 class="w-5 h-5"></svg>
+            <span class="text-sm font-medium">Partager</span>
+          </button>
+
+        </div>
+
+        <div class="mx-4 border-t border-border"></div>
+
+      </div>
+
+
+      <!-- LISTE DES COMMENTAIRES -->
+      <div class="px-3 py-2">
+
+        <h3 class="font-semibold text-base text-text px-2 py-2">
+          Commentaires
+        </h3>
+
+        @for (comment of comments(); track comment.id) {
+
+          <div class="py-3">
+
+            <div class="flex items-start gap-3">
+
+              <!-- PHOTO DE PROFIL -->
+              @if (comment.author.photoProfil) {
+
+                <img
+                  [src]="comment.author.photoProfil"
+                  [routerLink]="['/profile', comment.author.id]"
+                  alt=""
+                  class="w-10 h-10 rounded-full object-cover cursor-pointer"
+                />
+
+              } @else {
+
+                <div
+                  [routerLink]="['/profile', comment.author.id]"
+                  class="w-10 h-10 rounded-full bg-input
+                         flex items-center justify-center cursor-pointer"
+                >
+                  <svg lucideUser class="w-7 h-7 text-muted"></svg>
+                </div>
+
+              }
+
+
+              <!-- MESSAGE -->
+              <div class="min-w-0">
+
+                <div class="inline-block max-w-full bg-input rounded-2xl px-3 py-2">
+
+                  <p class="font-semibold text-sm text-text">
+                    {{ comment.author.prenom }}
+                  </p>
+
+                  <p class="text-sm text-text whitespace-pre-wrap break-words">
+                    {{ comment.message }}
+                  </p>
+
+                </div>
+
+
+                <!-- ACTIONS COMMENTAIRE -->
+                <div class="flex items-center gap-4 ml-3 mt-1 text-xs text-muted">
+
+                  <span>
+                    {{ formatDate(comment.createdAt) }}
+                  </span>
+
+                  <button
+                    type="button"
+                    class="font-semibold hover:text-primary transition"
+                  >
+                    J'aime
+                  </button>
+
+                  <button
+                    type="button"
+                    class="font-semibold hover:text-primary transition"
+                  >
+                    Répondre
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        } @empty {
+
+          <div class="flex flex-col items-center justify-center py-10">
+
+            <div
+              class="w-14 h-14 rounded-full bg-hover
+                     flex items-center justify-center mb-3"
+            >
+              <svg lucideMessageCircle class="w-7 h-7 text-muted"></svg>
+            </div>
+
+            <p class="font-semibold text-text">
+              Aucun commentaire
+            </p>
+
+            <p class="text-sm text-muted mt-1">
+              Soyez le premier à commenter cette publication.
+            </p>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+
+    <!-- FORMULAIRE DE COMMENTAIRE -->
+    <div class="sticky bottom-0 z-20 bg-surface border-t border-border p-3">
+
+      <app-form-comment [postId]="post().id" />
+
+    </div>
+
+  </div>
+
+</div>
+

@@ -1,0 +1,49 @@
+
+<div class="flex gap-3 p-3">
+
+  <!-- PHOTO UTILISATEUR -->
+  @if (currentUser()?.photoProfil) {
+    <img
+      [src]="currentUser()?.photoProfil"
+      alt=""
+      class="w-10 h-10 rounded-full object-cover"
+    />
+  } @else {
+    <div class="w-10 h-10 rounded-full bg-input flex items-center justify-center">
+      <svg lucideUser class="w-7 h-7 text-muted"></svg>
+    </div>
+  }
+
+  <!-- FORMULAIRE -->
+  <form class="flex-1" (ngSubmit)="submitComment()">
+
+    <div class="relative bg-input rounded-xl">
+
+      <textarea
+        [ngModel]="message()"
+        (ngModelChange)="message.set($event)"
+        name="message"
+        rows="2"
+        placeholder="Écrire un commentaire public..."
+        class="w-full rounded-xl bg-transparent p-3 pr-12
+               text-text placeholder:text-placeholder
+               resize-none focus:outline-none"
+      ></textarea>
+
+      <!-- BOUTON ENVOYER -->
+      <button
+        type="submit"
+        [disabled]="!message().trim() || isSubmitting()"
+        class="absolute bottom-3 right-3 text-primary
+               hover:text-primary-hover disabled:opacity-40
+               transition"
+      >
+        <svg lucideSend class="w-5 h-5"></svg>
+      </button>
+
+    </div>
+
+  </form>
+
+</div>
+

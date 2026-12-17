@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-facebookBg flex items-center justify-center px-5 py-12">
+<div class="min-h-screen flex items-center justify-center px-5 py-12">
 
   <div class="w-full max-w-6xl mx-auto">
 
@@ -7,18 +7,20 @@
       <!-- GAUCHE : FORMULAIRE D'INSCRIPTION -->
       <div class="order-1 w-full max-w-md mx-auto md:mx-0 md:ml-auto">
 
-        <div class="bg-white rounded-2xl shadow-xl p-8">
+        <div class="bg-surface rounded-2xl shadow-xl p-8">
 
           <!-- TITRE -->
           <div class="text-center mb-8">
             <div class="w-16 h-16 mx-auto flex items-center justify-center
-                        bg-blue-100 text-blue-600 rounded-2xl mb-4">
+                        bg-primary/10 text-primary rounded-2xl mb-4">
               <svg lucideUserPlus class="w-8 h-8"></svg>
             </div>
-            <h2 class="text-3xl font-bold text-blue-600 mb-2">
+
+            <h2 class="text-3xl font-bold text-primary mb-2">
               Créer un compte
             </h2>
-            <p class="text-gray-500">
+
+            <p class="text-muted">
               Rejoignez notre communauté !
             </p>
           </div>
@@ -27,9 +29,12 @@
 
             <!-- NOM -->
             <div>
-              <label for="nom" class="block text-sm font-semibold text-gray-700">Nom</label>
+              <label for="nom" class="block text-sm font-semibold text-text">
+                Nom
+              </label>
+
               <div class="relative mt-2">
-                <svg lucideUser class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></svg>
+                <svg lucideUser class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-placeholder"></svg>
 
                 <input
                   type="text"
@@ -40,15 +45,12 @@
                   minlength="5"
                   #nom="ngModel"
                   placeholder="Votre nom"
-                  class="w-full pl-11 pr-4 py-3 border border-gray-300
-                         rounded-lg focus:outline-none focus:ring-2
-                         focus:ring-blue-500 focus:border-blue-500
-                         transition"
+                  class="w-full pl-11 pr-4 py-3 bg-surface text-text placeholder:text-placeholder border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
                 />
               </div>
 
               @if (nom.invalid && nom.touched) {
-                <span class="text-red-500 text-sm mt-1 block">
+                <span class="text-danger text-sm mt-1 block">
                   @if (nom.errors?.['required']) {
                     Veuillez saisir votre nom
                   }
@@ -58,15 +60,16 @@
                   }
                 </span>
               }
-
             </div>
 
             <!-- PRÉNOM -->
             <div>
+              <label for="prenom" class="block text-sm font-semibold text-text">
+                Prénom
+              </label>
 
-              <label for="prenom" class="block text-sm font-semibold text-gray-700">Prénom</label>
               <div class="relative mt-2">
-                <svg lucideUser class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></svg>
+                <svg lucideUser class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-placeholder"></svg>
 
                 <input
                   type="text"
@@ -77,15 +80,12 @@
                   minlength="5"
                   #prenom="ngModel"
                   placeholder="Votre prénom"
-                  class="w-full pl-11 pr-4 py-3 border border-gray-300
-                         rounded-lg focus:outline-none focus:ring-2
-                         focus:ring-blue-500 focus:border-blue-500
-                         transition"
+                  class="w-full pl-11 pr-4 py-3 bg-surface text-text placeholder:text-placeholder border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
                 />
               </div>
 
               @if (prenom.invalid && prenom.touched) {
-                <span class="text-red-500 text-sm mt-1 block">
+                <span class="text-danger text-sm mt-1 block">
                   @if (prenom.errors?.['required']) {
                     Veuillez saisir votre prénom
                   }
@@ -95,15 +95,16 @@
                   }
                 </span>
               }
-
             </div>
 
             <!-- EMAIL -->
             <div>
+              <label for="email" class="block text-sm font-semibold text-text">
+                Adresse email
+              </label>
 
-              <label for="email" class="block text-sm font-semibold text-gray-700">Adresse email</label>
               <div class="relative mt-2">
-                <svg lucideMail class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></svg>
+                <svg lucideMail class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-placeholder"></svg>
 
                 <input
                   type="email"
@@ -114,15 +115,12 @@
                   email
                   #email="ngModel"
                   placeholder="exemple@email.com"
-                  class="w-full pl-11 pr-4 py-3 border border-gray-300
-                         rounded-lg focus:outline-none focus:ring-2
-                         focus:ring-blue-500 focus:border-blue-500
-                         transition"
+                  class="w-full pl-11 pr-4 py-3 bg-surface text-text placeholder:text-placeholder border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
                 />
               </div>
 
               @if (email.invalid && email.touched) {
-                <span class="text-red-500 text-sm mt-1 block">
+                <span class="text-danger text-sm mt-1 block">
                   @if (email.errors?.['required']) {
                     Veuillez saisir votre email
                   }
@@ -130,17 +128,18 @@
                   @if (email.errors?.['email']) {
                     Adresse email invalide
                   }
-
                 </span>
               }
-
             </div>
 
             <!-- MOT DE PASSE -->
             <div>
-              <label for="motDePasse" class="block text-sm font-semibold text-gray-700">Mot de passe</label>
+              <label for="motDePasse" class="block text-sm font-semibold text-text">
+                Mot de passe
+              </label>
+
               <div class="relative mt-2">
-                <svg lucideLock class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></svg>
+                <svg lucideLock class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-placeholder"></svg>
 
                 <input
                   type="password"
@@ -151,15 +150,12 @@
                   minlength="4"
                   #motDePasse="ngModel"
                   placeholder="Votre mot de passe"
-                  class="w-full pl-11 pr-4 py-3 border border-gray-300
-                         rounded-lg focus:outline-none focus:ring-2
-                         focus:ring-blue-500 focus:border-blue-500
-                         transition"
+                  class="w-full pl-11 pr-4 py-3 bg-surface text-text placeholder:text-placeholder border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
                 />
               </div>
 
               @if (motDePasse.invalid && motDePasse.touched) {
-                <span class="text-red-500 text-sm mt-1 block">
+                <span class="text-danger text-sm mt-1 block">
                   @if (motDePasse.errors?.['required']) {
                     Veuillez saisir votre mot de passe
                   }
@@ -167,19 +163,18 @@
                   @if (motDePasse.errors?.['minlength']) {
                     Le mot de passe doit contenir au moins 4 caractères
                   }
-
                 </span>
               }
-
             </div>
 
             <!-- CONFIRMATION MOT DE PASSE -->
             <div>
-              <label for="motDePasseConfirmation" class="block text-sm font-semibold text-gray-700">Confirmer le mot de
-                passe</label>
+              <label for="motDePasseConfirmation" class="block text-sm font-semibold text-text">
+                Confirmer le mot de passe
+              </label>
 
               <div class="relative mt-2">
-                <svg lucideShieldCheck class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></svg>
+                <svg lucideShieldCheck class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-placeholder"></svg>
 
                 <input
                   type="password"
@@ -189,26 +184,22 @@
                   required
                   #confirmation="ngModel"
                   placeholder="Confirmez votre mot de passe"
-                  class="w-full pl-11 pr-4 py-3 border border-gray-300
-                         rounded-lg focus:outline-none focus:ring-2
-                         focus:ring-blue-500 focus:border-blue-500
-                         transition"
+                  class="w-full pl-11 pr-4 py-3 bg-surface text-text placeholder:text-placeholder border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
                 />
               </div>
 
               @if (confirmation.touched && confirmation.invalid) {
-                <span class="text-red-500 text-sm mt-1 block">
+                <span class="text-danger text-sm mt-1 block">
                   Veuillez confirmer votre mot de passe
                 </span>
               }
 
               @if (confirmation.touched && confirmation.valid
               && utilisateur.motDePasse !== utilisateur.motDePasseConfirmation) {
-                <span class="text-red-500 text-sm mt-1 block">
+                <span class="text-danger text-sm mt-1 block">
                   Les mots de passe ne correspondent pas
                 </span>
               }
-
             </div>
 
             <!-- BOUTON INSCRIPTION -->
@@ -217,8 +208,8 @@
               [disabled]="registerForm.invalid || inscriptionEnCours
                          || utilisateur.motDePasse !== utilisateur.motDePasseConfirmation"
               class="w-full flex items-center justify-center gap-2
-                     bg-blue-600 text-white font-semibold py-3 rounded-lg
-                     hover:bg-blue-700 transition duration-200 shadow-md
+                     bg-primary text-white font-semibold py-3 rounded-lg
+                     hover:bg-primary-hover transition duration-200 shadow-md
                      disabled:opacity-50 disabled:cursor-not-allowed">
 
               <svg lucideUserPlus class="w-5 h-5"></svg>
@@ -230,10 +221,10 @@
           </form>
 
           <!-- CONNEXION -->
-          <div class="mt-7 pt-6 border-t border-gray-200 text-center">
-            <p class="text-sm text-gray-600">
+          <div class="mt-7 pt-6 border-t border-border text-center">
+            <p class="text-sm text-muted">
               Déjà inscrit ?
-              <a routerLink="/login" class="text-blue-600 hover:text-blue-800 hover:underline font-semibold">
+              <a routerLink="/login" class="text-primary hover:text-primary-hover hover:underline font-semibold">
                 Se connecter
               </a>
             </p>
@@ -245,12 +236,13 @@
 
       <!-- DROITE : PRÉSENTATION -->
       <div class="order-2">
-        <app-auth-presentation />
+        <app-auth-presentation></app-auth-presentation>
       </div>
+
     </div>
 
     <!-- FOOTER -->
-    <footer class="text-center text-gray-500 text-sm mt-12">
+    <footer class="text-center text-muted text-sm mt-12">
       © 2025 SocialNetwork. Tous droits réservés.
     </footer>
 
