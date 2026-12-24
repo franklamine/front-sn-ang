@@ -108,7 +108,7 @@ export class AuthService {
   }
 
   getUserProfileById(userId: number): Observable<UserProfile> {
-    return this.http.get<UserProfile>(`${this.baseUrl}/${userId}`);
+    return this.http.get<UserProfile>(`${this.baseUrl}/profil/${userId}`);
   }
 
   getCurrentUser(): Observable<UserSummary> {
