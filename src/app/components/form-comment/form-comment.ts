@@ -1,7 +1,7 @@
 import { Component, inject, input, output, signal } from '@angular/core';
-import { CommentService } from '../../../services/comment-service/comment-service';
-import { AuthService } from '../../../services/auth-service/auth-service';
-import { CommentModele } from '../../../modeles/commentModele';
+import { CommentService } from '../../services/comment-service/comment-service';
+import { AuthService } from '../../services/auth-service/auth-service';
+import { CommentModele } from '../../modeles/commentModele';
 import { FormsModule } from '@angular/forms';
 import { LucideSend, LucideUser } from '@lucide/angular';
 

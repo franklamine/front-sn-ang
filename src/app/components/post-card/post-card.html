@@ -84,7 +84,7 @@
 
     <div class="flex items-center gap-4">
 
-      <span>{{ post().commentCount }} commentaires</span>
+      <span>{{ commentCount() }} commentaires</span>
 
       <span>0 partage</span>
 
@@ -126,7 +126,8 @@
 
   <!-- COMMENTAIRES -->
   @if (commentsVisible()) {
-    <app-comment [post]="post()" [comments]="comments()" [isLoading]="isCommentLoading()" (close)="closeComments()" />
+    <app-comment-post [post]="post()" [comments]="comments()" [isLoading]="isCommentLoading()" (close)="closeComments()"
+                      (commentAdded)="onCommentAdded($event)" />
   }
 
 </div>

@@ -1,4 +1,4 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import {
   LucideEllipsis,
   LucideHeart,
@@ -37,8 +37,15 @@ export class PostCard {
   private commentService = inject(CommentService);
 
   comments = signal<CommentModele[]>([]);
+  commentCount = signal(0);
   isCommentLoading = signal(false);
   commentsVisible = signal(false);
+
+  constructor() {
+    effect(() => {
+      this.commentCount.set(this.post().commentCount);
+    });
+  }
 
   // Événement pour mettre à jour la publication dans le parent
   postUpdated = output<{ id: number; likeCount: number; likedByConnectedUser: boolean }>();
@@ -103,5 +110,10 @@ export class PostCard {
   // FERMER LES COMMENTAIRES
   closeComments(): void {
     this.commentsVisible.set(false);
+  }
+
+  onCommentAdded(comment: CommentModele): void {
+    this.comments.update(comments => [...comments, comment]);
+    this.commentCount.update(count => count + 1);
   }
 }

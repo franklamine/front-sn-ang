@@ -1,4 +1,3 @@
-
 <!-- OVERLAY -->
 <div
   class="fixed inset-0 z-50 flex items-center justify-center
@@ -296,7 +295,7 @@
     <!-- FORMULAIRE DE COMMENTAIRE -->
     <div class="sticky bottom-0 z-20 bg-surface border-t border-border p-3">
 
-      <app-form-comment [postId]="post().id" />
+      <app-form-comment [postId]="post().id" (commentAdded)="onCommentAdded($event)" />
 
     </div>
 
