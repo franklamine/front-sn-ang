@@ -7,73 +7,49 @@
 
       <!-- PHOTO DE COUVERTURE -->
       <div class="h-52 sm:h-96 w-full sm:rounded-b-lg bg-hover overflow-hidden">
-
         <img
           class="h-52 sm:h-96 w-full sm:rounded-lg object-cover"
-          [src]="userProfile()?.photoCouverture"
+          [src]="coverPhotoPreview() || userProfile()?.photoCouverture"
           alt=""
         />
-
       </div>
 
       <!-- PHOTO DE PROFIL -->
       <div
         class="absolute top-32 left-32 sm:top-80 sm:left-8 z-10
         w-40 h-40 rounded-full bg-hover border-4 border-surface shadow-md overflow-hidden">
-
         <img
           class="w-full h-full rounded-full object-cover"
-          [src]="userProfile()?.photoProfil"
+          [src]="profilePhotoPreview() || userProfile()?.photoProfil"
           alt=""
         />
-
       </div>
+
 
       <!-- MODIFIER PHOTO DE COUVERTURE -->
-      <div
-        class="absolute top-32 right-8 sm:top-80 sm:right-8 z-10
-        flex gap-2 items-center rounded-lg bg-surface text-text
-        px-6 py-3 sm:px-3 sm:py-2 shadow-md hover:bg-hover
-        transition cursor-pointer">
-
-        <label class="cursor-pointer flex items-center gap-2">
-
-          <input
-            type="file"
-            accept="image/*"
-            class="hidden"
-          />
-
+      @if (isOwnProfile()) {
+        <button
+          type="button"
+          (click)="openCoverPhotoModal()"
+          class="absolute top-32 right-8 sm:top-80 sm:right-8 z-10 flex gap-2 items-center rounded-lg bg-surface text-text
+          px-6 py-3 sm:px-3 sm:py-2 shadow-md hover:bg-hover transition cursor-pointer">
           <svg lucideCamera class="w-7 h-7 sm:w-5 sm:h-5"></svg>
-
-          <span class="hidden sm:block font-medium">
-            Edit Cover photo
-          </span>
-
-        </label>
-
-      </div>
+          <span class="hidden sm:block font-medium">Modifier la couverture</span>
+        </button>
+      }
 
       <!-- MODIFIER PHOTO DE PROFIL -->
-      <div
-        class="absolute h-14 w-14 rounded-full top-56 right-36
-        sm:top-[440px] sm:left-36 z-20 flex items-center
-        justify-center bg-surface text-text shadow-md
-        hover:bg-hover transition cursor-pointer">
-
-        <label class="cursor-pointer">
-
-          <input
-            type="file"
-            accept="image/*"
-            class="hidden"
-          />
-
+      @if (isOwnProfile()) {
+        <button
+          type="button"
+          (click)="openProfilePhotoModal()"
+          class="absolute h-14 w-14 rounded-full top-56 right-36 sm:top-[440px] sm:left-36 z-20 flex items-center
+                justify-center bg-surface text-text shadow-md hover:bg-hover transition cursor-pointer">
           <svg lucideCamera class="w-7 h-7"></svg>
+        </button>
 
-        </label>
+      }
 
-      </div>
 
       <!-- INFORMATIONS DU PROFIL -->
       <div
@@ -186,7 +162,7 @@
         <div class="flex items-center gap-4 text-muted font-medium">
 
           <p class="text-primary border-b-2 border-primary pb-3 cursor-pointer">
-            PostList
+            Post
           </p>
 
           <p class="hover:text-primary cursor-pointer transition">
@@ -240,45 +216,124 @@
       sm:self-start flex flex-col gap-3">
 
       <!-- INTRO -->
-      <div class="bg-surface rounded-lg shadow-sm flex flex-col gap-5 p-4">
+      <div class="bg-surface rounded-xl shadow-sm border border-border p-5 flex flex-col gap-4">
 
-        <h2 class="font-semibold text-xl text-text">
-          Intro
-        </h2>
+        <!-- TITRE -->
+        <div class="flex items-center justify-between">
 
-        <button
-          class="bg-hover hover:bg-border w-full rounded-lg
-          py-2 text-text font-medium transition">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center">
+              <svg lucideUserRound class="w-5 h-5 text-primary"></svg>
+            </div>
 
-          Add bio
+            <h2 class="font-bold text-xl text-text">
+              Présentation
+            </h2>
+          </div>
 
-        </button>
+          @if (isOwnProfile()) {
+            <button
+              type="button"
+              (click)="openBioModal()"
+              class="p-2 rounded-full hover:bg-hover transition text-muted"
+              title="Modifier la présentation">
 
-        <div class="flex items-center gap-3 text-muted">
+              <svg lucidePencil class="w-4 h-4"></svg>
 
-          <svg lucideMapPin class="w-5 h-5 text-placeholder"></svg>
-
-          <p>
-            Lives in Quebec, Quebec
-          </p>
+            </button>
+          }
 
         </div>
 
-        <button
-          class="bg-hover hover:bg-border w-full rounded-lg
-          py-2 text-text font-medium transition">
+        <!-- BIO -->
+        @if (userProfile()?.bio) {
 
-          Add details
+          <div class="relative rounded-xl bg-hover/60 p-4">
 
-        </button>
+            <div class="absolute top-3 left-3 text-primary/40">
+              <svg lucideMessageCircle class="w-5 h-5"></svg>
+            </div>
 
-        <button
-          class="bg-hover hover:bg-border w-full rounded-lg
-          py-2 text-text font-medium transition">
+            <p class="text-sm text-text leading-relaxed text-center whitespace-pre-line px-3 pt-5">
+              {{ userProfile()?.bio }}
+            </p>
 
-          Add featured
+          </div>
 
-        </button>
+        } @else {
+
+          <div class="flex flex-col items-center text-center gap-3 py-5">
+
+            <div class="w-14 h-14 rounded-full bg-hover flex items-center justify-center">
+              <svg lucideUserRound class="w-7 h-7 text-muted"></svg>
+            </div>
+
+            <div>
+
+              @if (isOwnProfile()) {
+                <p class="font-semibold text-text">
+                  Votre présentation est vide
+                </p>
+
+                <p class="text-sm text-muted mt-1">
+                  Ajoutez quelques mots pour permettre aux autres de mieux vous connaître.
+                </p>
+
+              } @else {
+
+                <p class="font-semibold text-text">
+                  Aucune présentation disponible
+                </p>
+
+                <p class="text-sm text-muted mt-1">
+                  Cette personne n'a pas encore ajouté de présentation à son profil.
+                </p>
+
+              }
+
+            </div>
+
+            @if (isOwnProfile()) {
+              <button
+                type="button"
+                (click)="openBioModal()"
+                class="bg-primary hover:bg-primary-hover text-white  px-5 py-2 rounded-lg font-medium transition">
+
+                <span class="flex items-center gap-2">
+                  <svg lucidePlus class="w-4 h-4"></svg>
+                  Ajouter ma présentation
+                </span>
+              </button>
+            }
+
+          </div>
+
+        }
+
+
+
+        <div class="h-px bg-border"></div>
+
+        <!-- LOCALISATION -->
+        <div class="flex items-center gap-3 text-muted">
+
+          <div class="w-9 h-9 rounded-full bg-hover flex items-center justify-center">
+            <svg lucideMapPin class="w-5 h-5 text-primary"></svg>
+          </div>
+
+          <div>
+            <p class="text-xs text-muted">Habite à</p>
+            <p class="text-sm font-medium text-text">Québec, Québec</p>
+          </div>
+
+        </div>
+
+        @if (isOwnProfile()) {
+          <button
+            class="bg-hover hover:bg-border w-full rounded-lg py-2.5 text-text font-medium transition">
+            Ajouter des informations
+          </button>
+        }
 
       </div>
 
@@ -378,5 +433,375 @@
     </p>
 
   </div>
+
+  <!-- MODALE : PHOTO DE PROFIL -->
+  @if (isProfilePhotoModalOpen()) {
+
+    <div class="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
+
+      <div class="bg-surface w-full max-w-md rounded-xl shadow-xl overflow-hidden">
+
+        <!-- HEADER -->
+        <div
+          class="flex justify-between items-center p-4 border-b border-border">
+          <h2 class="text-xl font-semibold text-text">
+            Modifier la photo de profil
+          </h2>
+          <button
+            type="button"
+            (click)="closeProfilePhotoModal()"
+            [disabled]="isPhotoUploading()"
+            class="p-2 rounded-full hover:bg-hover text-muted transition disabled:opacity-50">
+            <svg lucideX class="w-5 h-5"></svg>
+          </button>
+        </div>
+
+
+        <!-- CONTENU -->
+        <div class="p-5 flex flex-col items-center gap-5">
+
+          <!-- APERCU PHOTO -->
+          <div
+            class="w-40 h-40 rounded-full overflow-hidden border-4 border-border bg-hover">
+            @if (profilePhotoPreview() || userProfile()?.photoProfil) {
+              <img
+                [src]="profilePhotoPreview() || userProfile()?.photoProfil"
+                alt="Aperçu photo de profil" class="w-full h-full object-cover"
+              />
+
+            } @else {
+              <div
+                class="w-full h-full flex items-center justify-center text-muted">
+                <svg lucideUserRound class="w-16 h-16"></svg>
+              </div>
+            }
+          </div>
+
+          <p class="text-sm text-muted text-center">
+            Choisissez une nouvelle photo de profil.
+          </p>
+
+          <!-- SELECTION IMAGE -->
+          <label
+            class="w-full flex flex-col items-center justify-center gap-2 p-5 rounded-lg
+          border-2 border-dashed border-border hover:bg-hover cursor-pointer transition">
+            <svg lucideImagePlus class="w-8 h-8 text-primary"></svg>
+            <span class="font-medium text-text">Choisir une photo</span>
+            <span class="text-xs text-muted">JPG, PNG ou WEBP</span>
+
+            <input
+              type="file"
+              accept="image/*"
+              class="hidden"
+              [disabled]="isPhotoUploading()"
+              (change)="onProfilePhotoSelected($event)"
+            />
+          </label>
+        </div>
+
+
+        <!-- FOOTER MODALE -->
+        <div
+          class="flex justify-between items-center gap-3 p-4 border-t border-border">
+          <!-- SUPPRIMER PHOTO -->
+          @if (userProfile()?.photoProfil) {
+            <button
+              type="button"
+              (click)="deleteProfilePhoto()"
+              [disabled]="isPhotoUploading()"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-danger hover:bg-hover transition disabled:opacity-50">
+              <svg lucideTrash2 class="w-5 h-5"></svg>
+              <span class="font-medium">
+              Supprimer
+            </span>
+            </button>
+
+          } @else {
+            <div></div>
+          }
+
+          <!-- ACTIONS -->
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              (click)="closeProfilePhotoModal()"
+              [disabled]="isPhotoUploading()"
+              class="px-4 py-2 rounded-lg bg-hover text-text hover:bg-border transition disabled:opacity-50">
+              Annuler
+            </button>
+
+            <button
+              type="button"
+              (click)="saveProfilePhoto()"
+              [disabled]="!selectedProfilePhoto() || isPhotoUploading()"
+              class="px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary-hover transition disabled:opacity-50 disabled:cursor-not-allowed">
+
+              @if (isPhotoUploading()) {
+                Enregistrement...
+              } @else {
+                Enregistrer
+              }
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  }
+
+
+  <!-- MODALE : PHOTO DE COUVERTURE -->
+  @if (isCoverPhotoModalOpen()) {
+
+    <div class="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
+
+      <div class="bg-surface w-full max-w-md rounded-xl shadow-xl overflow-hidden">
+
+        <!-- HEADER -->
+        <div class="flex justify-between items-center p-4 border-b border-border">
+
+          <h2 class="text-xl font-semibold text-text">
+            Modifier la photo de couverture
+          </h2>
+
+          <button
+            type="button"
+            (click)="closeCoverPhotoModal()"
+            [disabled]="isCoverPhotoUploading()"
+            class="p-2 rounded-full hover:bg-hover text-muted transition disabled:opacity-50">
+
+            <svg lucideX class="w-5 h-5"></svg>
+
+          </button>
+
+        </div>
+
+        <!-- CONTENU -->
+        <div class="p-5 flex flex-col items-center gap-5">
+
+          <!-- APERCU PHOTO -->
+          <div class="w-full h-44 sm:h-52 rounded-lg overflow-hidden border border-border bg-hover">
+
+            @if (coverPhotoPreview() || userProfile()?.photoCouverture) {
+
+              <img
+                [src]="coverPhotoPreview() || userProfile()?.photoCouverture"
+                alt="Aperçu photo de couverture"
+                class="w-full h-full object-cover"
+              />
+
+            } @else {
+
+              <div class="w-full h-full flex items-center justify-center text-muted">
+
+                <svg lucideImage class="w-16 h-16"></svg>
+
+              </div>
+
+            }
+
+          </div>
+
+          <p class="text-sm text-muted text-center">
+            Choisissez une nouvelle photo de couverture.
+          </p>
+
+          <!-- SELECTION IMAGE -->
+          <label
+            class="w-full flex flex-col items-center justify-center gap-2 p-5 rounded-lg
+          border-2 border-dashed border-border hover:bg-hover cursor-pointer transition">
+
+            <svg lucideImagePlus class="w-8 h-8 text-primary"></svg>
+
+            <span class="font-medium text-text">
+            Choisir une photo
+          </span>
+
+            <span class="text-xs text-muted">
+            JPG, PNG ou WEBP
+          </span>
+
+            <input
+              type="file"
+              accept="image/*"
+              class="hidden"
+              [disabled]="isCoverPhotoUploading()"
+              (change)="onCoverPhotoSelected($event)"
+            />
+
+          </label>
+
+        </div>
+
+        <!-- FOOTER MODALE -->
+        <div class="flex justify-between items-center gap-3 p-4 border-t border-border">
+
+          <!-- SUPPRIMER PHOTO -->
+          @if (userProfile()?.photoCouverture) {
+
+            <button
+              type="button"
+              (click)="deleteCoverPhoto()"
+              [disabled]="isCoverPhotoUploading()"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg
+            text-danger hover:bg-hover transition disabled:opacity-50">
+
+              <svg lucideTrash2 class="w-5 h-5"></svg>
+
+              <span class="font-medium">
+              Supprimer
+            </span>
+
+            </button>
+
+          } @else {
+            <div></div>
+          }
+
+          <!-- ACTIONS -->
+          <div class="flex items-center gap-3">
+
+            <button
+              type="button"
+              (click)="closeCoverPhotoModal()"
+              [disabled]="isCoverPhotoUploading()"
+              class="px-4 py-2 rounded-lg bg-hover text-text hover:bg-border transition disabled:opacity-50">
+
+              Annuler
+
+            </button>
+
+            <button
+              type="button"
+              (click)="saveCoverPhoto()"
+              [disabled]="!selectedCoverPhoto() || isCoverPhotoUploading()"
+              class="px-4 py-2 rounded-lg bg-primary text-white
+            hover:bg-primary-hover transition disabled:opacity-50 disabled:cursor-not-allowed">
+
+              @if (isCoverPhotoUploading()) {
+                Enregistrement...
+              } @else {
+                Enregistrer
+              }
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+
+  @if (isBioModalOpen()) {
+
+    <div class="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
+
+      <div class="bg-surface w-full max-w-md rounded-xl shadow-xl overflow-hidden">
+
+        <!-- HEADER -->
+        <div class="flex justify-between items-center p-4 border-b border-border">
+
+          <h2 class="text-xl font-semibold text-text">
+            Modifier la bio
+          </h2>
+
+          <button
+            type="button"
+            (click)="closeBioModal()"
+            [disabled]="isBioSaving()"
+            class="p-2 rounded-full hover:bg-hover text-muted transition">
+
+            <svg lucideX class="w-5 h-5"></svg>
+
+          </button>
+
+        </div>
+
+        <!-- CONTENU -->
+        <div class="p-5 flex flex-col gap-4">
+
+          <p class="text-sm text-muted">
+            Présentez-vous en quelques mots.
+          </p>
+
+          <textarea
+            [value]="bioValue()"
+            (input)="onBioChange($any($event.target).value)"
+            maxlength="250"
+            rows="4"
+            placeholder="Écrivez quelque chose à propos de vous..."
+            [disabled]="isBioSaving()"
+            class="w-full resize-none rounded-lg bg-hover border border-border
+          p-3 text-text outline-none focus:border-primary transition">
+        </textarea>
+
+          <p class="text-xs text-muted text-right">
+            {{ bioValue().length }}/250
+          </p>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="flex justify-between items-center gap-3 p-5 border-t border-border">
+
+
+          <!-- SUPPRIMER LA BIO -->
+          @if (userProfile()?.bio) {
+
+            <button
+              type="button"
+              (click)="deleteBio()"
+              [disabled]="isBioSaving()"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg text-danger hover:bg-hover transition disabled:opacity-50">
+              <svg lucideTrash class="w-4 h-4"></svg>
+              <span class="font-medium">Supprimer</span>
+            </button>
+
+          } @else {
+            <div></div>
+          }
+
+          <!-- ACTIONS -->
+          <div class="flex items-center gap-3">
+
+            <button
+              type="button"
+              (click)="closeBioModal()"
+              [disabled]="isBioSaving()"
+              class="px-5 py-2.5 rounded-lg bg-hover text-text font-medium hover:bg-border transition">
+              Annuler
+            </button>
+
+            <button
+              type="button"
+              (click)="saveBio()"
+              [disabled]="isBioSaving() || bioValue().length > 250"
+              class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white font-medium
+              hover:bg-primary-hover transition disabled:opacity-50">
+
+              @if (isBioSaving()) {
+                Enregistrement...
+              } @else {
+                <svg lucideCheck class="w-4 h-4"></svg>
+                Enregistrer
+              }
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
 
 </div>
