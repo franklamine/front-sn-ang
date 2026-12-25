@@ -406,7 +406,6 @@ export class Profile {
 
   deleteBio(): void {
     if (this.isBioSaving()) return;
-
     this.isBioSaving.set(true);
 
     this.profileService
