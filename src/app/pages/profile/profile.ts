@@ -16,7 +16,7 @@ import {
 } from '@lucide/angular';
 import { PostForm } from '../../components/post-form/post-form';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { finalize, map, of, switchMap } from 'rxjs';
+import { finalize, from, map, of, switchMap } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { PostService } from '../../services/posts-service/post-service';
 import { Post } from '../../modeles/postModele';
@@ -27,6 +27,7 @@ import { NgClass } from '@angular/common';
 import { FollowService } from '../../services/follow-service/follow-service';
 import { UserProfile } from '../../modeles/userModele';
 import { ProfileService } from '../../services/profile-service/profile-service';
+import { MediaCompresionService } from '../../services/media-compresion-service/media-compresion-service';
 
 @Component({
   imports: [
@@ -58,6 +59,7 @@ export class Profile {
   private authService = inject(AuthService);
   private followService = inject(FollowService);
   private profileService = inject(ProfileService);
+  private mediaCompressionService = inject(MediaCompresionService);
 
   // Récupération de l'ID depuis la route
   // userId = Number(this.route.snapshot.paramMap.get('id'));
@@ -209,12 +211,16 @@ export class Profile {
   // Enregistrer la photo dans le backend
   saveProfilePhoto(): void {
     const photo = this.selectedProfilePhoto();
+
     if (!photo || this.isPhotoUploading()) return;
+
     this.isPhotoUploading.set(true);
 
-    this.profileService
-      .updateProfilePhoto(photo)
-      .pipe(finalize(() => this.isPhotoUploading.set(false)))
+    from(this.mediaCompressionService.compressImage(photo, 'profile'))
+      .pipe(
+        switchMap((compressedPhoto) => this.profileService.updateProfilePhoto(compressedPhoto)),
+        finalize(() => this.isPhotoUploading.set(false)),
+      )
       .subscribe({
         next: (imageUrl) => {
           this.userProfile.update((profile) =>
@@ -311,12 +317,16 @@ export class Profile {
   // Enregistrer la photo de couverture
   saveCoverPhoto(): void {
     const photo = this.selectedCoverPhoto();
+
     if (!photo || this.isCoverPhotoUploading()) return;
+
     this.isCoverPhotoUploading.set(true);
 
-    this.profileService
-      .updateCoverPhoto(photo)
-      .pipe(finalize(() => this.isCoverPhotoUploading.set(false)))
+    from(this.mediaCompressionService.compressImage(photo, 'cover'))
+      .pipe(
+        switchMap((compressedPhoto) => this.profileService.updateCoverPhoto(compressedPhoto)),
+        finalize(() => this.isCoverPhotoUploading.set(false)),
+      )
       .subscribe({
         next: (imageUrl) => {
           this.userProfile.update((profile) =>
@@ -328,7 +338,7 @@ export class Profile {
         },
 
         error: (err) => {
-          console.error('Erreur lors de la mise à jour de la photo de couverture :', err);
+          console.error('Erreur lors de la mise à jour de la couverture :', err);
         },
       });
   }
