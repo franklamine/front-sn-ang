@@ -54,8 +54,6 @@
 //
 // }
 
-
-
 import { Component, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth-service/auth-service';
@@ -73,10 +71,8 @@ import {
 } from '@lucide/angular';
 
 import { UserSummary } from '../../modeles/userModele';
-import {
-  ThemePreference,
-  ThemeService
-} from '../../services/theme-service/theme-service';
+import { ThemePreference, ThemeService } from '../../services/theme-service/theme-service';
+import { AlertService } from '../../services/alert-service/alert-service';
 
 @Component({
   imports: [
@@ -97,10 +93,10 @@ import {
   templateUrl: './account.html',
 })
 export class Account {
-
   private router = inject(Router);
   private authService = inject(AuthService);
   private themeService = inject(ThemeService);
+  private alertService = inject(AlertService);
 
   currentUser = input.required<UserSummary | null>();
   close = output<void>();
@@ -113,7 +109,7 @@ export class Account {
 
   // Afficher ou masquer les options d'apparence
   toggleAppearance(): void {
-    this.showAppearance.update(value => !value);
+    this.showAppearance.update((value) => !value);
   }
 
   // Changer le thème
@@ -123,9 +119,20 @@ export class Account {
 
   // Déconnexion
   deconnexion(): void {
-    this.authService.logout();
-    this.close.emit();
-    void this.router.navigate(['/login']);
+    this.alertService
+      .confirm(
+        'Voulez-vous vous déconnecter ?',
+        'Vous devrez vous reconnecter pour accéder à votre compte.',
+        'Oui, me déconnecter',
+      )
+      .then((result) => {
+        if (result.isConfirmed) {
+          this.authService.logout();
+          this.close.emit();
+          this.router.navigate(['/login']).then(() => {
+            this.alertService.success('Déconnexion réussie !');
+          });
+        }
+      });
   }
-
 }

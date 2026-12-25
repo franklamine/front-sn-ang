@@ -74,3 +74,43 @@ a.active hr {
 
 
 
+/* Toast notifications */
+.app-toast {
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10) !important;
+  font-family: inherit !important;
+}
+
+/* Barre de progression */
+.swal2-timer-progress-bar {
+  background: var(--color-primary) !important;
+}
+
+/* Boutons */
+.swal2-styled {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  padding: 10px 18px !important;
+}
+
+/* Popup */
+.swal2-popup {
+  border: 1px solid var(--color-border) !important;
+  border-radius: 16px !important;
+  font-family: inherit !important;
+}
+
+/* Titre */
+.swal2-title {
+  color: var(--color-text) !important;
+}
+
+/* Texte */
+.swal2-html-container {
+  color: var(--color-muted) !important;
+}
+
+
+
+
